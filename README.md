@@ -14,6 +14,7 @@ It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 | `i18n.js` | English and Spanish text used on the page |
 | `config.js` | Contact email, Zelle info, Formspree form ID |
 | `images/` | Artwork photos |
+| `print/` | QR code linking to the site, plus a printable sheet of labels |
 
 ## Run locally
 
