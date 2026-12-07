@@ -38,42 +38,51 @@
     if (current && $("#detail").open) fillDetail(current);
   }
 
+  const priceText = (art) => formatPrice(art.price) || t("priceOnRequest");
+
+  function makeCard(art) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    const title = pick(art.title);
+    const status = art.status || "available";
+    card.innerHTML = `
+      <div class="card-img">
+        <img loading="lazy" alt="">
+        ${status !== "available" ? `<span class="badge ${status}"></span>` : ""}
+      </div>
+      <div class="card-body">
+        <p class="card-title"></p>
+        <p class="card-price"></p>
+      </div>`;
+    const img = card.querySelector("img");
+    img.src = art.image;
+    img.alt = title;
+    card.querySelector(".card-title").textContent = title;
+    card.querySelector(".card-price").textContent = status === "sold" ? t("sold") : priceText(art);
+    const badge = card.querySelector(".badge");
+    if (badge) badge.textContent = t(status);
+    card.addEventListener("click", () => openDetail(art));
+    return card;
+  }
+
+  // Available and commission pieces go in the main grid; sold pieces in their own section below.
   function renderGrid() {
     const grid = $("#grid");
+    const soldGrid = $("#sold-grid");
     grid.innerHTML = "";
-    if (loadFailed || artworks.length === 0) {
+    soldGrid.innerHTML = "";
+    const forSale = artworks.filter((a) => a.status !== "sold");
+    const sold = artworks.filter((a) => a.status === "sold");
+    if (loadFailed || forSale.length === 0) {
       const p = document.createElement("p");
       p.className = "empty";
       p.textContent = t(loadFailed ? "loadError" : "emptyGallery");
       grid.appendChild(p);
-      return;
     }
-    artworks.forEach((art) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "card";
-      const title = pick(art.title);
-      const status = art.status || "available";
-      card.innerHTML = `
-        <div class="card-img">
-          <img loading="lazy" alt="">
-          ${status !== "available" ? `<span class="badge ${status}"></span>` : ""}
-        </div>
-        <div class="card-body">
-          <p class="card-title"></p>
-          <p class="card-price"></p>
-        </div>`;
-      const img = card.querySelector("img");
-      img.src = art.image;
-      img.alt = title;
-      card.querySelector(".card-title").textContent = title;
-      card.querySelector(".card-price").textContent =
-        status === "sold" ? t("sold") : formatPrice(art.price);
-      const badge = card.querySelector(".badge");
-      if (badge) badge.textContent = t(status);
-      card.addEventListener("click", () => openDetail(art));
-      grid.appendChild(card);
-    });
+    forSale.forEach((art) => grid.appendChild(makeCard(art)));
+    sold.forEach((art) => soldGrid.appendChild(makeCard(art)));
+    $("#sold").classList.toggle("hidden", sold.length === 0);
   }
 
   function fillDetail(art) {
@@ -83,7 +92,7 @@
     $("#detail-title").textContent = pick(art.title);
     $("#detail-meta").textContent = [pick(art.medium), art.size].filter(Boolean).join(" · ");
     $("#detail-price").textContent =
-      status === "sold" ? t("sold") : [formatPrice(art.price), status === "commission" ? t("commission") : ""].filter(Boolean).join(" · ");
+      status === "sold" ? t("sold") : [priceText(art), status === "commission" ? t("commission") : ""].filter(Boolean).join(" · ");
     $("#detail-desc").textContent = pick(art.description);
     $("#detail-ask").classList.toggle("hidden", status === "sold");
   }
