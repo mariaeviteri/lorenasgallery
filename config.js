@@ -4,10 +4,10 @@ window.SITE_CONFIG = {
   siteName: "Lorena's Gallery",
 
   // Where inquiries go if the contact form isn't set up yet (opens the visitor's email app).
-  contactEmail: "REPLACE_WITH_LORENAS_EMAIL@example.com",
+  contactEmail: "lorenaviteri9@yahoo.com",
 
   // Zelle: the email or phone number registered with Lorena's Zelle account.
-  zelle: "REPLACE_WITH_ZELLE_EMAIL_OR_PHONE",
+  zelle: "2916527469",
 
   // Formspree form ID (free at https://formspree.io). Example: "xyzabcde".
   // Leave empty ("") to fall back to an email link.
