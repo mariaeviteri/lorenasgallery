@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lorena's Gallery — Religious Art</title>
+  <meta name="description" content="Original hand-painted religious art by Lorena. Arte religioso original pintado a mano.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Lorena's Gallery</a>
+    <nav class="nav">
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#buy" data-i18n="navBuy">How to buy</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Sacred art, painted by hand</h1>
+      <p data-i18n="heroText"></p>
+      <a class="button" href="#gallery" data-i18n="heroButton">See the gallery</a>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2 data-i18n="galleryTitle">Gallery</h2>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="about" class="section narrow">
+      <h2 data-i18n="aboutTitle">About the artist</h2>
+      <p data-i18n="aboutText"></p>
+    </section>
+
+    <section id="buy" class="section narrow">
+      <h2 data-i18n="buyTitle">How to buy</h2>
+      <ol class="steps">
+        <li data-i18n="buyStep1"></li>
+        <li data-i18n="buyStep2"></li>
+        <li><span data-i18n="buyStep3"></span> <strong id="zelle"></strong></li>
+      </ol>
+      <p class="note" data-i18n="buyNote"></p>
+    </section>
+
+    <section id="contact" class="section narrow">
+      <h2 data-i18n="contactTitle">Contact</h2>
+      <p data-i18n="contactIntro"></p>
+      <form id="contact-form" class="form">
+        <label><span data-i18n="formName">Your name</span>
+          <input name="name" required autocomplete="name"></label>
+        <label><span data-i18n="formEmail">Your email</span>
+          <input name="email" type="email" required autocomplete="email"></label>
+        <label><span data-i18n="formArtwork">Artwork (optional)</span>
+          <input name="artwork" id="form-artwork"></label>
+        <label><span data-i18n="formMessage">Message</span>
+          <textarea name="message" id="form-message" rows="5" required></textarea></label>
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+        <button type="submit" class="button" data-i18n="formSend">Send message</button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer"></p>
+  </footer>
+
+  <dialog id="detail" class="detail">
+    <button type="button" class="close" id="detail-close" aria-label="Close">×</button>
+    <div class="detail-body">
+      <img id="detail-img" alt="">
+      <div class="detail-info">
+        <h3 id="detail-title"></h3>
+        <p class="meta" id="detail-meta"></p>
+        <p class="price" id="detail-price"></p>
+        <p id="detail-desc"></p>
+        <button type="button" class="button" id="detail-ask" data-i18n="askButton">Ask about this piece</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="artworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
