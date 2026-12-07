@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   contactEmail: "lorenaviteri9@yahoo.com",
 
   // Zelle: the email or phone number registered with Lorena's Zelle account.
-  zelle: "2916527469",
+  zelle: "(281)652-7469",
 
   // Formspree form ID (free at https://formspree.io). Example: "xyzabcde".
   // Leave empty ("") to fall back to an email link.
