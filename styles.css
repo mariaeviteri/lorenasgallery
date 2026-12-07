@@ -120,6 +120,10 @@ h2::after { content: ""; display: block; width: 48px; height: 2px; background: v
   width: 2.2rem; height: 2.2rem; border-radius: 50%; font-size: 1.5rem; line-height: 1; cursor: pointer;
 }
 
+.social { text-align: center; margin: .5rem 0 0; }
+.instagram-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); font-weight: 700; text-decoration: none; }
+.instagram-link:hover { color: var(--accent-dark); text-decoration: underline; }
+
 .site-footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
 
 @media (max-width: 700px) {

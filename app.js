@@ -152,6 +152,12 @@
 
   // Wire up
   $("#zelle").textContent = config.zelle;
+  document.querySelectorAll(".instagram-link").forEach((a) => {
+    if (!config.instagram) { a.parentElement.classList.add("hidden"); return; }
+    a.href = `https://www.instagram.com/${config.instagram}/`;
+    a.querySelector("span").textContent = `@${config.instagram}`;
+    a.setAttribute("aria-label", `Instagram @${config.instagram}`);
+  });
   document.querySelectorAll(".lang-toggle button").forEach((b) =>
     b.addEventListener("click", () => {
       lang = b.dataset.lang;

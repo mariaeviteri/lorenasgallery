@@ -13,5 +13,8 @@ window.SITE_CONFIG = {
   // Leave empty ("") to fall back to an email link.
   formspreeId: "",
 
+  // Instagram handle without the @. Leave empty ("") to hide the link.
+  instagram: "loretdv.art",
+
   currency: "USD",
 };
